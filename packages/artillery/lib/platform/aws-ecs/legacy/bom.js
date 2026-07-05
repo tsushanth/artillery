@@ -406,6 +406,9 @@ async function traceDependencies(entries, resolveRoot) {
     for (const imp of input.imports || []) {
       if (!imp.external) continue;
       if (isBuiltin(imp.path)) continue;
+      // Relative paths (./foo, ../bar) are never npm package names. They can
+      // appear as external when recoverPlugin can't resolve them on disk.
+      if (imp.path.startsWith('.')) continue;
       const pkgName = extractPackageName(imp.path);
       if (pkgName) npmPackages.add(pkgName);
     }
