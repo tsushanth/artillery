@@ -66,7 +66,7 @@ const DEFAULT_AGENT_OPTIONS = {
 // so the YAML config becomes the actual binding constraint.
 function deriveAgentTimeoutMs(scriptConfig) {
   const timeoutSec =
-    scriptConfig?.timeout || scriptConfig?.http?.timeout;
+    scriptConfig?.timeout ?? scriptConfig?.http?.timeout;
   if (typeof timeoutSec !== 'number') return undefined;
   // Never go below the existing 8s floor — preserves current behaviour for
   // users who explicitly configure a smaller http.timeout.
@@ -346,7 +346,7 @@ HttpEngine.prototype.step = function step(requestSpec, ee, opts) {
     }
 
     const tls = config.tls || {};
-    const timeout = config.timeout || _.get(config, 'http.timeout') || 10;
+    const timeout = config.timeout ?? _.get(config, 'http.timeout') ?? 10;
 
     if (!engineUtil.isProbableEnough(params)) {
       return process.nextTick(() => {
